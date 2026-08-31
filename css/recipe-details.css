@@ -1,0 +1,486 @@
+/* =====================================================
+   FRESHMART - RECIPE DETAILS
+   Yellow + Orange Theme
+   Clean Background Image
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: #111;
+    color: #fff;
+}
+
+
+/* =====================================================
+   MAIN RECIPE PAGE
+===================================================== */
+
+.recipe-detail-page {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 20px 0 60px;
+}
+
+
+/* =====================================================
+   BACKGROUND FOOD IMAGE
+===================================================== */
+
+.recipe-detail-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background-image: var(--recipe-bg);
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(5px);
+    transform: scale(1.06);
+
+    z-index: -3;
+}
+
+
+/* Soft overlay - NOT BLACK SCREEN */
+
+.recipe-detail-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.20),
+            rgba(0, 0, 0, 0.10),
+            rgba(0, 0, 0, 0.25)
+        );
+
+    z-index: -2;
+}
+
+
+/* =====================================================
+   BACK BUTTON
+===================================================== */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0 0 20px 5%;
+
+    padding: 12px 22px;
+
+    border: 1px solid #f5b400;
+    border-radius: 30px;
+
+    background: rgba(20, 20, 20, 0.45);
+
+    color: #fff;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #f5b400,
+        #ff8c00
+    );
+
+    color: #111;
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
+
+.recipe-hero {
+    min-height: 470px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 50px 20px 30px;
+
+    position: relative;
+}
+
+
+/* =====================================================
+   RECIPE TITLE
+===================================================== */
+
+.recipe-title {
+    max-width: 1000px;
+
+    margin-bottom: 22px;
+
+    font-size: clamp(42px, 6vw, 78px);
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    /* Previous yellow/orange theme */
+
+    background: linear-gradient(
+        90deg,
+        #ffd54a,
+        #ffb300,
+        #ff8c00
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =====================================================
+   META INFORMATION
+===================================================== */
+
+.recipe-meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 14px;
+
+    flex-wrap: wrap;
+}
+
+.recipe-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.82);
+
+    color: #222;
+
+    border: 1px solid rgba(255, 179, 0, 0.8);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+}
+
+.recipe-meta span i {
+    color: #ff8c00;
+}
+
+
+/* =====================================================
+   CONTENT AREA
+===================================================== */
+
+.recipe-content {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 28px;
+}
+
+
+/* =====================================================
+   REMOVE BLACK CARDS
+===================================================== */
+
+.recipe-card {
+    position: relative;
+
+    padding: 28px 30px;
+
+    border-radius: 24px;
+
+    /*
+       Light glass effect instead of black box
+    */
+
+    background: rgba(255, 255, 255, 0.86);
+
+    border: 1px solid rgba(255, 179, 0, 0.65);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.18);
+
+    color: #222;
+}
+
+
+/* =====================================================
+   CARD HEADINGS
+===================================================== */
+
+.recipe-card h2,
+.recipe-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    color: #e87500;
+}
+
+.recipe-card h2::before,
+.recipe-card h3::before {
+    content: "✦";
+
+    color: #f5b400;
+
+    font-size: 25px;
+}
+
+
+/* =====================================================
+   INGREDIENTS
+===================================================== */
+
+.recipe-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.recipe-card ul li {
+    position: relative;
+
+    padding: 11px 0 11px 24px;
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    color: #333;
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.recipe-card ul li:last-child {
+    border-bottom: none;
+}
+
+.recipe-card ul li::before {
+    content: "•";
+
+    position: absolute;
+    left: 4px;
+    top: 8px;
+
+    color: #ff9d00;
+
+    font-size: 24px;
+    font-weight: 900;
+}
+
+
+/* =====================================================
+   COOKING STEPS
+===================================================== */
+
+.recipe-card ol {
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+
+    counter-reset: recipe-step;
+}
+
+.recipe-card ol li {
+    counter-increment: recipe-step;
+
+    position: relative;
+
+    padding: 5px 0 18px 58px;
+
+    color: #333;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    font-weight: 500;
+}
+
+.recipe-card ol li::before {
+    content: counter(recipe-step);
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #ffd54a,
+        #ff8c00
+    );
+
+    color: #222;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    box-shadow: 0 4px 12px rgba(255, 140, 0, 0.25);
+}
+
+
+/* =====================================================
+   RECIPE DESCRIPTION
+===================================================== */
+
+.recipe-description {
+    width: 90%;
+    max-width: 1000px;
+
+    margin: 30px auto 0;
+
+    padding: 25px 30px;
+
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.84);
+
+    border: 1px solid rgba(255, 179, 0, 0.55);
+
+    color: #333;
+
+    line-height: 1.8;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.recipe-description h2 {
+    margin-bottom: 10px;
+
+    color: #e87500;
+
+    font-size: 24px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .recipe-content {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-hero {
+        min-height: 400px;
+    }
+
+    .recipe-title {
+        font-size: 48px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .recipe-detail-page {
+        padding-top: 12px;
+    }
+
+    .back-btn {
+        margin-left: 20px;
+        padding: 10px 17px;
+    }
+
+    .recipe-hero {
+        min-height: 350px;
+        padding: 35px 15px 25px;
+    }
+
+    .recipe-title {
+        font-size: 38px;
+    }
+
+    .recipe-meta {
+        gap: 8px;
+    }
+
+    .recipe-meta span {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    .recipe-content {
+        width: 92%;
+        gap: 18px;
+    }
+
+    .recipe-card {
+        padding: 22px 20px;
+        border-radius: 18px;
+    }
+
+    .recipe-card h2,
+    .recipe-card h3 {
+        font-size: 21px;
+    }
+
+    .recipe-card ul li,
+    .recipe-card ol li {
+        font-size: 14px;
+    }
+
+    .recipe-description {
+        width: 92%;
+        padding: 20px;
+    }
+}

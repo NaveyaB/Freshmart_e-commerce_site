@@ -1,0 +1,194 @@
+.recipe-search{
+    text-align:center;
+    padding:30px 20px 10px;
+}
+
+#recipeSearch{
+    width:100%;
+    max-width:420px;
+    padding:14px 18px;
+    border-radius:999px;
+    border:1px solid rgba(46,211,202,0.2);
+    background:#121821;
+    color:#fff;
+    outline:none;
+    font-size:15px;
+}
+
+#recipeSearch:focus{
+    border-color:#2ed3ca;
+    box-shadow:0 0 0 3px rgba(46,211,202,0.15);
+}
+
+
+/* =========================================================
+   FILTER BUTTONS
+========================================================= */
+
+.product-filter{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:10px 20px 30px;
+}
+
+.filter-btn{
+    padding:10px 20px;
+    border-radius:999px;
+    border:1px solid rgba(46,211,202,0.18);
+    background:#121821;
+    color:#fff;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+    background:linear-gradient(135deg,#2ed3ca,#ff8f7a);
+    border-color:transparent;
+    color:#fff;
+}
+
+
+/* =========================================================
+   RECIPE CARDS
+========================================================= */
+
+.recipe-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+}
+
+.recipe-card .product-info{
+    padding:20px;
+}
+
+
+/* Recipe title - fixed height so all buttons align */
+
+.recipe-card h3{
+    font-size:1.8rem;
+    margin-bottom:10px;
+    color:#fff;
+
+    min-height:86px;
+
+    display:flex;
+    align-items:flex-start;
+}
+
+
+/* Recipe description - fixed height */
+
+.recipe-card p{
+    color:#d7dee6;
+    margin-bottom:18px;
+    line-height:1.7;
+
+    min-height:72px;
+}
+
+
+/* View Recipe button */
+
+.recipe-card button{
+    padding:12px 22px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(135deg,#2ed3ca,#ff8f7a);
+    color:#fff;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.recipe-card button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 24px rgba(46,211,202,0.2);
+}
+
+
+/* =========================================================
+   BANNER HEIGHT
+========================================================= */
+
+.products-banner{
+    position:relative;
+    min-height:42vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.products-banner .banner-content{
+    position:relative;
+    z-index:2;
+    max-width:720px;
+    padding:0 20px;
+}
+
+.products-banner h2{
+    font-size:52px;
+    margin-bottom:12px;
+}
+
+.products-banner p{
+    font-size:18px;
+    color:#e6edf5;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:900px){
+
+    .recipe-card img{
+        height:210px;
+    }
+
+    .recipe-card h3{
+        font-size:1.6rem;
+        min-height:77px;
+    }
+
+    .products-banner h2{
+        font-size:40px;
+    }
+}
+
+
+@media(max-width:600px){
+
+    #recipeSearch{
+        max-width:100%;
+    }
+
+    .recipe-card img{
+        height:200px;
+    }
+
+    .recipe-card h3{
+        font-size:1.4rem;
+        min-height:65px;
+    }
+
+    .products-banner{
+        min-height:34vh;
+    }
+
+    .products-banner h2{
+        font-size:32px;
+    }
+
+    .products-banner p{
+        font-size:15px;
+    }
+}
